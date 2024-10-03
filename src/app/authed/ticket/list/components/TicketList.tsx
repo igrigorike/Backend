@@ -10,7 +10,10 @@ export const TicketList = async () => {
     return null;
   }
   const ticket = await prisma.ticket.findMany({
-    where: { creatorId: user.id },
+    where: { creatorId: user.id, isUsed: false },
+    orderBy: {
+      updatedAt: "desc",
+    },
   });
   return (
     <ul>
@@ -19,6 +22,7 @@ export const TicketList = async () => {
           <TicketCard
             key={ticket.id}
             ticket={ticket as UnionNullToUndefined<Ticket>}
+            isMine={user.id === ticket.creatorId}
           />
         </li>
       ))}
